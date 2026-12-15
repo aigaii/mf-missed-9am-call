@@ -20,7 +20,9 @@ LINE = (
 
 
 def main() -> None:
+    # gate: UTF-8 text of 1 to 120 characters, one line, not blank
     assert 1 <= len(LINE) <= 120, len(LINE)
+    assert "\n" not in LINE and LINE.strip() == LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
